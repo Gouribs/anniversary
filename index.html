@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 6 Months ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow:hidden;
+}
+
+.container{
+max-width:700px;
+width:100%;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+animation:fadeIn .7s ease;
+}
+
+h1{
+color:#ff4d6d;
+margin-bottom:20px;
+}
+
+p{
+color:#555;
+line-height:1.7;
+margin-bottom:20px;
+}
+
+button{
+background:#ff4d6d;
+color:white;
+border:none;
+padding:14px 28px;
+border-radius:50px;
+font-size:16px;
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+background:#e6395f;
+}
+
+.hidden{
+display:none;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(20px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.emoji{
+font-size:90px;
+animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+from{transform:translateY(0);}
+to{transform:translateY(-15px);}
+}
+
+.heart{
+position:absolute;
+font-size:24px;
+animation:float 3s linear infinite;
+opacity:0.8;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0);
+opacity:1;
+}
+100%{
+transform:translateY(-600px);
+opacity:0;
+}
+}
+
+.letter{
+text-align:left;
+background:#fff7f8;
+padding:25px;
+border-radius:15px;
+margin-top:20px;
+}
+
+.download-btn{
+margin-top:25px;
+background:#6a4c93;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- STEP 1 -->
+<div class="card" id="step1">
+<h1>Happy 6 Months ❤️</h1>
+<p>A little surprise made with love just for you.</p>
+<button onclick="nextStep(2)">Click Here To Start</button>
+</div>
+
+<!-- STEP 2 -->
+<div class="card hidden" id="step2">
+<h1>😘</h1>
+<p>Give a kiss to continue</p>
+<button onclick="kiss()">Give Kiss</button>
+</div>
+
+<!-- STEP 3 -->
+<div class="card hidden" id="step3">
+<div class="emoji">🥰💋</div>
+<h1>Kiss Received!</h1>
+<p>That was the sweetest kiss ever ❤️</p>
+<button onclick="nextStep(4)">Continue</button>
+</div>
+
+<!-- STEP 4 -->
+<div class="card hidden" id="step4">
+<h1>🤗</h1>
+<p>Now give a hug to continue</p>
+<button onclick="hug()">Give Hug</button>
+</div>
+
+<!-- STEP 5 -->
+<div class="card hidden" id="step5">
+<div class="emoji">🫂</div>
+<h1>Tight Hug Activated!</h1>
+<p>You are now trapped in the warmest hug ever ❤️</p>
+<button onclick="nextStep(6)">Continue</button>
+</div>
+
+<!-- STEP 6 -->
+<div class="card hidden" id="step6">
+<h1>💌 Love Letter</h1>
+
+<div class="letter">
+<p>
+My Love,
+<br><br>
+Happy 6 Month Anniversary ❤️
+<br><br>
+Six months may sound like a short time, but every day with you has become one of my favorite memories.
+Thank you for the laughter, the comfort, the endless support, and all the little moments that make life brighter.
+<br><br>
+You are my safe place, my happiness, and one of the best things that has ever happened to me.
+<br><br>
+No matter how many days pass, I hope we continue creating beautiful memories together.
+<br><br>
+Thank you for being the most amazing boyfriend.
+<br><br>
+I love you endlessly ❤️
+</p>
+</div>
+
+<button class="download-btn" onclick="downloadCertificate()">
+Download Best Boyfriend Certificate
+</button>
+
+</div>
+
+</div>
+
+<script>
+function nextStep(step){
+document.querySelectorAll('.card').forEach(card=>{
+card.classList.add('hidden');
+});
+
+document.getElementById('step'+step).classList.remove('hidden');
+}
+
+function kiss(){
+createHearts();
+setTimeout(()=>{
+nextStep(3);
+},1200);
+}
+
+function hug(){
+createHearts();
+setTimeout(()=>{
+nextStep(5);
+},1200);
+}
+
+function createHearts(){
+for(let i=0;i<20;i++){
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='❤️';
+heart.style.left=Math.random()*100+'vw';
+heart.style.bottom='0px';
+heart.style.fontSize=(20+Math.random()*20)+'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},3000);
+}
+}
+
+function downloadCertificate(){
+
+const content = `
+======================================================
+               BEST BOYFRIEND CERTIFICATE
+======================================================
+
+This certifies that
+
+                 ❤️ MY BOYFRIEND ❤️
+
+has officially earned the title of
+
+           BEST BOYFRIEND EVER
+
+for being caring, supportive, loving,
+adorable, and absolutely amazing.
+
+Awarded on our 6 Month Anniversary ❤️
+
+With endless love,
+Your Girlfriend
+======================================================
+`;
+
+const blob = new Blob([content], {type:'text/plain'});
+const a = document.createElement('a');
+
+a.href = URL.createObjectURL(blob);
+a.download = 'Best_Boyfriend_Certificate.txt';
+a.click();
+}
+</script>
+
+</body>
+</html>
